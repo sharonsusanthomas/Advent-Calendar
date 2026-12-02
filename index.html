@@ -263,6 +263,12 @@ p{margin:0}
 /* games */
 .t-game{background:radial-gradient(circle at 50% 0%,#205a3b,#123423);border:12px solid var(--brown);border-radius:18px;color:#f3f0e0;box-shadow:inset 0 0 40px rgba(0,0,0,.5),0 20px 60px rgba(0,0,0,.5);outline:3px solid var(--gold);outline-offset:-3px}
 .t-game h2{color:var(--gold-lt)}
+.memory-reveal{padding:clamp(12px,4vw,22px);border:1px solid rgba(240,210,122,.45);border-radius:16px;background:rgba(0,0,0,.18)}
+.memory-clues{list-style:none;padding:0;margin:0 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:8px}
+.memory-clues li{padding:10px 6px;border-radius:8px;background:rgba(255,255,255,.1);color:var(--gold-lt);font-weight:700;text-align:center}
+.memory-reveal details{border-top:1px solid rgba(240,210,122,.35);padding-top:10px}
+.memory-reveal summary{width:fit-content;cursor:pointer;font-weight:600;color:var(--gold-lt)}
+.memory-reveal details p{margin:8px 0 0;white-space:pre-wrap}
 .game-meta{display:flex;justify-content:space-between;font-family:var(--f-hand);font-size:1.4rem;color:var(--gold-lt);margin-bottom:8px}
 .q-text{font-size:1.2rem;font-weight:600;margin-bottom:14px}
 .clue{font-family:var(--f-hand);font-size:1.6rem;margin:2px 0;animation:rise .4s}
@@ -627,7 +633,7 @@ const DAYS={
 2:{title:'A Letter Just for You',type:'letter',salutation:'Dear {name},',body:'It’s only the second of December and I wanted you to hear this early: I’m really glad you’re in my life.\n\nThis year had its loud days and its quiet ones, and on both kinds you were someone I could count on. Thank you for the messages, the late nights, the silly voice notes, and for always showing up.\n\nI hope this month is gentle with you.',signoff:'With love,\nYour love'},
 3:{title:'Somewhere, Deep Down',type:'love',intro:'I don’t remember when I started falling for you, or even why.\n\nSometimes I remember little things and blush, wondering why I didn’t even try to resist. But maybe…\n\nSomewhere, deep down inside my heart, I must have been in love with you.'},
 4:{title:'Aayiram Kannumay',type:'love',intro:'Enteyormayil Poothuninnoru,\nManja Mantharame.\n\nEnnil Ninnum Parannu,\nPoyoru Jeeva Chaithanyame.......'},
-5:{title:'A Little Laugh',type:'funny',jokes:[{setup:'“I’m not hungry. Just get something for yourself.”',punch:'That’s how I learned to order extra fries.'},{setup:'We said we’d go to bed early.',punch:'Then one of us said, “Wait, did I ever tell you about…”'},{setup:'We spent twenty minutes deciding where to eat.',punch:'We went to the place we ruled out in the first minute.'}]},
+5:{title:'Do you remember the day?',type:'game',game:'memoryReveal',clues:['Us Four','Airport Chai','Puncture','Lake Kiss'],story:'It was near the end of the semester, and we thought it might be our last trip together. The four of us—you, me, Christy, and Shijo—went to the airport for ₹20 chai. Shijo’s bike got a puncture, and somehow we still ended up roaming around for ages.\n\nThen we went to that beautiful, slightly scary lake. After Christy and Shijo left, we kissed. And then you asked, “Now when?”\n\nMy only regret is that I made it such a quick kiss. If I could do that bit again, I’d take my time.'},
 6:{title:'Three Festive Riddles',type:'game',game:'riddle',riddles:[{q:'I fall in winter but never get hurt. I cover the ground but I’m no rug. What am I?',a:'snow',hint:'You can build a person out of me.'},{q:'I’m wrapped but I’m not a burrito. I’m tied with a bow, and everyone wants to shake me. What am I?',a:'a present',hint:'Look under the tree.'},{q:'The more of me you take, the more you leave behind. What am I?',a:'footsteps',hint:'Think of fresh snow.'}]},
 7:{title:'Things I Love About You',type:'love',things:['You’re the person I feel safest with. I can just be myself around you.','Even the coziest sofa has nothing on being tucked into one of your hugs.']},
 8:{title:'Good Luck, Kunja',type:'love',intro:'All the best for your ACCA exam, kunja. Pray well. I love you.'},
@@ -941,7 +947,12 @@ function gMatch(d,el){
         else{lock=true;setTimeout(()=>{a.classList.remove('flip');b.classList.remove('flip');a.setAttribute('aria-label','Hidden card');b.setAttribute('aria-label','Hidden card');lock=false},850)}});grid.append(b)});
     box.append(h('div',{class:'game-meta'},mv,pr),h('p',{class:'q-text'},d.intro?fill(d.intro):'Flip two cards at a time and find every matching pair.'),grid)}
   start()}
-function rGame(d,el){const g=d.game||'quiz';if(g==='match')return gMatch(d,el);if(g==='riddle')return gRiddle(d,el);return gChoice(d,el,g)}
+function gMemoryReveal(d,el){
+  const words=h('ul',{class:'memory-clues'},lines(d.clues).map(clue=>h('li',{},fill(clue))));
+  const reveal=h('details',{},h('summary',{},'Reveal the memory'),h('p',{},fill(d.story||'')));
+  el.append(h('div',{class:'memory-reveal'},words,reveal));
+}
+function rGame(d,el){const g=d.game||'quiz';if(g==='match')return gMatch(d,el);if(g==='riddle')return gRiddle(d,el);if(g==='memoryReveal')return gMemoryReveal(d,el);return gChoice(d,el,g)}
 
 function trackRow(tr,i,solo){
   const disc=h('div',{class:'disc'}),btn=h('button',{class:'btn green sm',type:'button'},'▶ Play'),info=h('div',{class:'info'},h('b',{},tr.name),h('span',{style:'opacity:.75;font-size:.9rem'},'Music-box carol')),row=h('div',{class:'musicbox'},disc,info,btn);
@@ -1162,7 +1173,7 @@ async function publishAll(){
   btn.disabled=false;btn.textContent='Publish changes';adminStatus();refreshLanding()}
 
 /* ---------- admin dashboard ---------- */
-const GAME_OPTS=[['quiz','Christmas quiz'],['who','Guess who?'],['song','Guess the song'],['riddle','Riddles'],['match','Memory matching']];
+const GAME_OPTS=[['quiz','Christmas quiz'],['who','Guess who?'],['song','Guess the song'],['riddle','Riddles'],['match','Memory matching'],['memoryReveal','Reveal a memory']];
 const FIELDS={
   memory:[{k:'photos',t:'repeat',label:'Photos',add:'Add a photo',item:[{k:'url',t:'image',label:'Photo'},{k:'caption',t:'text',label:'Caption',ph:'The day we…'}]},{k:'message',t:'area',label:'A small nostalgic message'}],
   letter:[{k:'salutation',t:'text',label:'Greeting',ph:'Dear {name},'},{k:'body',t:'area',rows:10,label:'Letter',hint:'Tip: write {name} and it becomes each friend’s own name.'},{k:'signoff',t:'area',rows:2,label:'Sign-off'}],
@@ -1174,7 +1185,9 @@ const FIELDS={
       {k:'melody',t:'select',label:'Play a tune? (Guess the song)',opts:[['','No tune'],['jingle','Jingle Bells'],['wish','We Wish You a Merry Christmas'],['silent','Silent Night']]}]},
     {k:'riddles',t:'repeat',label:'Riddles',add:'Add a riddle',showIf:o=>o.game==='riddle',item:[{k:'q',t:'area',rows:3,label:'Riddle'},{k:'a',t:'text',label:'Answer',hint:'Separate several accepted answers with /'},{k:'hint',t:'text',label:'Hint (optional)'}]},
     {k:'cards',t:'list',rows:6,label:'Cards (one per line, emoji or short words; each becomes a pair)',showIf:o=>o.game==='match'},
-    {k:'intro',t:'text',label:'Intro line',showIf:o=>o.game==='match'}],
+    {k:'intro',t:'text',label:'Intro line',showIf:o=>o.game==='match'},
+    {k:'clues',t:'list',rows:4,label:'Clues (one per line)',showIf:o=>o.game==='memoryReveal'},
+    {k:'story',t:'area',rows:6,label:'Memory to reveal',showIf:o=>o.game==='memoryReveal'}],
   media:[{k:'kind',t:'select',label:'What are you sharing?',redraw:true,opts:[['carol','A music-box carol'],['youtube','YouTube video'],['spotify','Spotify song or playlist'],['video','Video file link'],['audio','Audio message link'],['link','Any link']]},
     {k:'carol',t:'select',label:'Which carol?',showIf:o=>(o.kind||'carol')==='carol',opts:[['jingle','Jingle Bells'],['wish','We Wish You a Merry Christmas'],['silent','Silent Night'],['all','The whole little playlist']]},
     {k:'url',t:'text',label:'Link',ph:'https://…',showIf:o=>(o.kind||'carol')!=='carol'},{k:'note',t:'area',rows:3,label:'A message to go with it'}],
@@ -1308,4 +1321,3 @@ boot();
 </script>
 </body>
 </html>
-Fjee
