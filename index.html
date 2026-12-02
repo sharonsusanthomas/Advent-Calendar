@@ -329,12 +329,13 @@ p{margin:0}
 .boxbtn:focus-visible{outline:3px solid var(--burg-600);outline-offset:6px;border-radius:12px}
 .boxbtn svg{width:100%;height:auto;display:block;overflow:visible}
 .boxbtn.shaking{animation:bigshake .7s}
+.btn.trap-button{display:block;width:min(100%,28rem);min-height:76px;margin:12px auto 22px;border-color:#8e1229;background:linear-gradient(180deg,#cd2f46,#a81732);color:#fff;white-space:normal}
 @keyframes bigshake{0%,100%{transform:rotate(0)}15%{transform:rotate(-12deg) translateY(-6px)}30%{transform:rotate(11deg)}45%{transform:rotate(-9deg) translateY(-4px)}60%{transform:rotate(7deg)}80%{transform:rotate(-3deg)}}
 
 /* love */
 .t-love{background:radial-gradient(circle at 50% 0,#8a2a40,#5a1426);color:var(--cream);border-color:var(--gold-lt)}
 .t-love h2{color:var(--gold-lt)}
-.love-intro{font-family:var(--f-hand);font-size:1.7rem;line-height:1.2;margin-bottom:16px}
+.love-intro{font-family:var(--f-hand);font-size:1.7rem;line-height:1.35;margin-bottom:16px;white-space:pre-wrap}
 .loves{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .loves li{background:rgba(255,255,255,.1);border:1.5px solid rgba(240,210,122,.5);border-radius:16px;padding:12px 16px 12px 46px;position:relative;opacity:0;transform:translateX(-14px);animation:slidein .6s forwards}
 .loves li::before{content:"♥";position:absolute;left:15px;top:9px;font-size:1.4rem;color:#ff8da1}
@@ -624,14 +625,14 @@ const DEFAULT_CFG={
 const DAYS={
 1:{title:'Lunch Is on Me',type:'gift',gift:'coupon',coupons:[{title:'Sponsored lunch',detail:'You’ve redeemed a sponsored lunch.',status:'redeemed'}]},
 2:{title:'A Letter Just for You',type:'letter',salutation:'Dear {name},',body:'It’s only the second of December and I wanted you to hear this early: I’m really glad you’re in my life.\n\nThis year had its loud days and its quiet ones, and on both kinds you were someone I could count on. Thank you for the messages, the late nights, the silly voice notes, and for always showing up.\n\nI hope this month is gentle with you.',signoff:'With love,\nYour love'},
-3:{title:'I.m Happy with you',type:'memory',photos:[{url:'https://drive.google.com/file/d/152IxppsohtO-rn8zhguvkN9ut3bFhfQo/view?usp=drive_link',caption:'I love you so much'}]},
-4:{title:'Aayiram Kannumay',type:'media',kind:'youtube',url:'https://www.youtube.com/shorts/XgVKvUHecrI',note:'I would always look for you.'},
+3:{title:'Somewhere, Deep Down',type:'love',intro:'I don’t remember when I started falling for you, or even why.\n\nSometimes I remember little things and blush, wondering why I didn’t even try to resist. But maybe…\n\nഎങ്ങോ എവിടെയോ ഉള്ളിന്റെ ഉള്ളിൽ നിന്നെ ഇഷ്ടമായിരുന്നിരിക്കണം\n\nSomewhere, deep down inside my heart, I must have been in love with you.'},
+4:{title:'Aayiram Kannumay',type:'love',intro:'Enteyormayil Poothuninnoru,\nManja Mantharame.\n\nEnnil Ninnum Parannu,\nPoyoru Jeeva Chaithanyame.......'},
 5:{title:'A Little Laugh',type:'funny',jokes:[{setup:'“I’m not hungry. Just get something for yourself.”',punch:'That’s how I learned to order extra fries.'},{setup:'We said we’d go to bed early.',punch:'Then one of us said, “Wait, did I ever tell you about…”'},{setup:'We spent twenty minutes deciding where to eat.',punch:'We went to the place we ruled out in the first minute.'}]},
 6:{title:'Three Festive Riddles',type:'game',game:'riddle',riddles:[{q:'I fall in winter but never get hurt. I cover the ground but I’m no rug. What am I?',a:'snow',hint:'You can build a person out of me.'},{q:'I’m wrapped but I’m not a burrito. I’m tied with a bow, and everyone wants to shake me. What am I?',a:'a present',hint:'Look under the tree.'},{q:'The more of me you take, the more you leave behind. What am I?',a:'footsteps',hint:'Think of fresh snow.'}]},
 7:{title:'Things I Love About You',type:'love',things:['You’re the person I feel safest with. I can just be myself around you.','Even the coziest sofa has nothing on being tucked into one of your hugs.']},
 8:{title:'Good Luck, Kunja',type:'love',intro:'All the best for your ACCA exam, kunja. Pray well. I love you.'},
 9:{title:'I’m With You',type:'love',intro:'All the best, bbg. I’m with you no matter what.'},
-10:{title:'Look How Far We’ve Come',type:'memory',photos:[{url:'https://drive.google.com/file/d/17A7-U-eKx4RN-b-UDkJKwjjPlCe_hTGH/view?usp=drive_link',caption:'njom njom'}],message:''},
+10:{title:'Predictive Text Challenge',type:'love',intro:'Open our chat and type:\n\n“The real reason I miss you is...”\n\nTap the middle predictive text suggestion 10 times. Then send me whatever chaos your keyboard comes up with.'},
 11:{title:'More Terrible Jokes',type:'funny',jokes:[{setup:'What do elves learn in school?',punch:'The elf-abet. 🧝'},{setup:'What do you get when you cross a snowman with a vampire?',punch:'Frostbite.'}],image:'',caption:'',message:''},
 12:{title:'Thank You, Kunja',type:'letter',salutation:'My love,',body:'Thank you for making me happy and for being there when I was sad. Thank you for taking me to all the places I wanted to go and for making every trip memorable. Even the little bits in between are some of my favourite memories with you.\n\nI love how much you think about other people. Please make room for yourself too, kunja. You deserve the same care you give so freely. May God bless you always.',signoff:'I love you.'},
 13:{title:'Christmas Memory Match',type:'game',game:'match',cards:['🎅','🦌','⛄','🎄','🔔','🍪']},
@@ -651,7 +652,12 @@ const DAYS={
   {q:'Which country gave us the Christmas tree tradition as we know it?',options:['Germany','Italy','Canada','Japan'],answer:1},
   {q:'What do people traditionally kiss under at Christmas?',options:['Holly','Mistletoe','Ivy','Tinsel'],answer:2},
   {q:'What is the name of the Grinch’s dog?',options:['Max','Rex','Buddy','Fido'],answer:1}]},
-20:{title:'One More for the Album',type:'memory',photos:[{url:'https://drive.google.com/file/d/1aCfPsjchPTD-fBxNeitzuadG9k9M9fiT/view?usp=drive_link',caption:'My favorite Pashumba'}],message:'Twenty doors in. I hope you’re smiling already.'},
+20:{title:'Do Not Press This Button',type:'gift',gift:'trap',items:[
+  'I literally just told you not to press it. Click again to apologize.',
+  'That was your apology? You pressed the exact same button.',
+  'Wow. At this point I should start charging you per click.',
+  'Go on, then. One more click for the official record.'
+],note:'Twenty doors in. I hope you’re smiling already. I put the note behind a button that said “Do Not Press” because I knew my favorite Pashumba would press it. I love you. Come here.'},
 21:{title:'Today’s Dad Joke Delivery',type:'funny',jokes:[{setup:'What’s Santa’s favourite kind of music?',punch:'Wrap! 🎤'},{setup:'What do you call Santa when he stops moving?',punch:'Santa Pause. ⏸️'},{setup:'Why does Santa have three gardens?',punch:'So he can ho, ho, ho. 🎅'}],image:'',caption:'',message:''},
 22:{title:'I Miss You',type:'letter',salutation:'My love,',body:'I miss you most at the most ordinary times. Something funny happens and I reach for my phone because you’re the first person I want to tell. Then I wish I could just turn my head and say it to you.\n\nI miss being close enough to lean into you without thinking. I miss how we can sit there doing our own thing and still feel like we’re spending time together. And when we say goodnight, I sometimes wish we could stay there for five more minutes.\n\nI keep thinking about the next time I get to hug you. I’m going to hold on a little longer, kunja.',signoff:'I love you. See you soon.'},
 23:{title:'Almost There',type:'letter',salutation:'My love,',body:'One more sleep and it’s Christmas Eve.\n\nBefore we get there, I want to thank you for this year. For making me laugh, being patient with me, and finding time for us even when life got busy. I notice those little things, kunja. They make me feel loved, and I hope I make you feel that way too.\n\nThere’s one last door tomorrow. I’ve been looking forward to you reading it.',signoff:'Love you,\nYours'},
@@ -954,6 +960,23 @@ function rMedia(d,el){
 
 function rGift(d,el){
   const g=d.gift||'coupon';
+  if(g==='trap'){
+    const replies=lines(d.items);
+    const button=h('button',{class:'btn big trap-button',type:'button','aria-live':'polite'},'Do Not Press');
+    let presses=0;
+    button.addEventListener('click',()=>{
+      if(presses<replies.length){
+        button.textContent=fill(replies[presses++]);
+        return;
+      }
+      const note=h('div',{class:'cmp',tabindex:'-1'},fill(d.note||'You got me. ♥'));
+      button.replaceWith(note);
+      note.focus();
+      confettiAt(note);
+    });
+    el.append(button);
+    return;
+  }
   if(g==='coupon'){const cs=(d.coupons||[]).filter(c=>c.title);if(!cs.length)el.append(emptyBox('The coupons are still being printed…'));
     cs.forEach((c,i)=>{const key=S.current+':'+i,tx=h('div',{class:'tx'},h('b',{},fill(c.title)),h('span',{},fill(c.detail||''))),t=h('div',{class:'ticket'},tx),ctl=h('div');t.append(ctl);
       function paint(){const used=c.status==='redeemed'||!!S.redeemed[key];t.classList.toggle('used',used);ctl.textContent='';if(used)ctl.append(h('span',{class:'stamp'},'Redeemed'));else{const b=h('button',{class:'btn sm',type:'button'},'Redeem');b.addEventListener('click',()=>{S.redeemed[key]=1;store.set('adv26:redeemed',JSON.stringify(S.redeemed));confettiAt(b);paint()});ctl.append(b)}}
@@ -1155,11 +1178,13 @@ const FIELDS={
   media:[{k:'kind',t:'select',label:'What are you sharing?',redraw:true,opts:[['carol','A music-box carol'],['youtube','YouTube video'],['spotify','Spotify song or playlist'],['video','Video file link'],['audio','Audio message link'],['link','Any link']]},
     {k:'carol',t:'select',label:'Which carol?',showIf:o=>(o.kind||'carol')==='carol',opts:[['jingle','Jingle Bells'],['wish','We Wish You a Merry Christmas'],['silent','Silent Night'],['all','The whole little playlist']]},
     {k:'url',t:'text',label:'Link',ph:'https://…',showIf:o=>(o.kind||'carol')!=='carol'},{k:'note',t:'area',rows:3,label:'A message to go with it'}],
-  gift:[{k:'gift',t:'select',label:'What kind of gift?',redraw:true,opts:[['coupon','Coupons to redeem'],['compliment','Personalised compliments'],['giftcard','A virtual gift card'],['random','Random surprise box']]},
+  gift:[{k:'gift',t:'select',label:'What kind of gift?',redraw:true,opts:[['coupon','Coupons to redeem'],['compliment','Personalised compliments'],['giftcard','A virtual gift card'],['random','Random surprise box'],['trap','Do Not Press button']]},
     {k:'coupons',t:'repeat',label:'Coupons',add:'Add a coupon',showIf:o=>(o.gift||'coupon')==='coupon',item:[{k:'title',t:'text',label:'Coupon',ph:'One free coffee ☕'},{k:'detail',t:'text',label:'Small print'},{k:'status',t:'select',label:'Status',opts:[['available','Available'],['redeemed','Already redeemed']]}]},
     {k:'items',t:'list',rows:6,label:'Messages (one per line)',showIf:o=>['compliment','random'].includes(o.gift)},
+    {k:'items',t:'list',rows:6,label:'Button replies in click order (one per line)',showIf:o=>o.gift==='trap'},
     {k:'amount',t:'text',label:'Gift card title',showIf:o=>o.gift==='giftcard'},{k:'from',t:'text',label:'From',showIf:o=>o.gift==='giftcard'},{k:'code',t:'text',label:'Code (optional)',showIf:o=>o.gift==='giftcard'},
-    {k:'note',t:'area',rows:3,label:'A message to go with it'}],
+    {k:'note',t:'area',rows:3,label:'A message to go with it',showIf:o=>o.gift!=='trap'},
+    {k:'note',t:'area',rows:3,label:'Final message after the last click',showIf:o=>o.gift==='trap'}],
   love:[{k:'intro',t:'area',rows:2,label:'Opening line'},{k:'things',t:'list',rows:6,label:'Things you love about them (one per line)'},{k:'memory',t:'area',rows:3,label:'Favourite memory together'}],
   finale:[{k:'letter',t:'area',rows:10,label:'Friendship letter',hint:'First line is the greeting. Use {name} for each friend’s name.'},{k:'signoff',t:'area',rows:2,label:'Sign-off'},
     {k:'photos',t:'repeat',label:'Photos for the memory collage',add:'Add a photo',item:[{k:'url',t:'image',label:'Photo'},{k:'caption',t:'text',label:'Caption'}]},
@@ -1283,3 +1308,4 @@ boot();
 </script>
 </body>
 </html>
+Fjee
