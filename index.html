@@ -269,6 +269,31 @@ p{margin:0}
 .memory-reveal details{border-top:1px solid rgba(240,210,122,.35);padding-top:10px}
 .memory-reveal summary{width:fit-content;cursor:pointer;font-weight:600;color:var(--gold-lt)}
 .memory-reveal details p{margin:8px 0 0;white-space:pre-wrap}
+.runaway-buttons{display:grid;grid-template:repeat(3,44px)/repeat(2,minmax(0,1fr));gap:12px;width:min(100%,20rem);margin:0 auto}
+.runaway-buttons .btn{padding:6px 14px;touch-action:manipulation}
+.runaway-result{min-height:2em;margin:12px 0;text-align:center}
+.crossword-instructions{margin:0 0 14px}
+.crossword-layout{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:18px}
+.crossword-board{display:grid;width:min(100%,13rem);gap:3px}
+.crossword-cell{position:relative;min-width:0;aspect-ratio:1}
+.crossword-cell input{display:block;width:100%;height:100%;padding:7px 0 0;border:1px solid var(--gold);border-radius:4px;background:var(--cream);color:var(--ink);text-align:center;font:700 1.1rem/1 var(--f-body)}
+.crossword-cell input:focus{outline:2px solid var(--gold-lt);outline-offset:1px;background:#fff}
+.crossword-cell span{position:absolute;top:1px;left:3px;color:var(--ink);font-size:.65rem;line-height:1;pointer-events:none}
+.crossword-clues{flex:1 1 13rem}
+.crossword-clues h3{color:var(--gold-lt);margin:0 0 4px}
+.crossword-clues button{display:block;width:100%;padding:4px 0;border:0;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.crossword-clues button:hover{text-decoration:underline}
+.crossword-check{margin-top:15px}
+.crossword-status{min-height:1.5em;margin:10px 0 0}
+.word-search{display:grid;gap:4px;width:min(100%,21rem);margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.word-search button{aspect-ratio:1;min-width:0;padding:0;border:1px solid var(--gold);border-radius:5px;background:var(--cream);color:var(--ink);font:700 clamp(.85rem,4vw,1.15rem)/1 var(--f-body);cursor:pointer}
+.word-search button.found{background:#a9d9b5;border-color:#a9d9b5}
+.word-search button.selecting{background:var(--gold-lt);border-color:#fff}
+.word-search button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.word-search-progress{min-height:1.5em;margin:12px 0}
+.word-search-clues{margin:4px 0 0;padding-left:22px}
+.word-search-clues li+li{margin-top:6px}
+.word-search-clues strong{color:var(--gold-lt)}
 .game-meta{display:flex;justify-content:space-between;font-family:var(--f-hand);font-size:1.4rem;color:var(--gold-lt);margin-bottom:8px}
 .q-text{font-size:1.2rem;font-weight:600;margin-bottom:14px}
 .clue{font-family:var(--f-hand);font-size:1.6rem;margin:2px 0;animation:rise .4s}
@@ -642,11 +667,15 @@ const DAYS={
 11:{title:'More Terrible Jokes',type:'funny',jokes:[{setup:'What do elves learn in school?',punch:'The elf-abet. 🧝'},{setup:'What do you get when you cross a snowman with a vampire?',punch:'Frostbite.'}],image:'',caption:'',message:''},
 12:{title:'Thank You, Kunja',type:'letter',salutation:'My love,',body:'Thank you for making me happy and for being there when I was sad. Thank you for taking me to all the places I wanted to go and for making every trip memorable. Even the little bits in between are some of my favourite memories with you.\n\nI love how much you think about other people. Please make room for yourself too, kunja. You deserve the same care you give so freely. May God bless you always.',signoff:'I love you.'},
 13:{title:'Christmas Memory Match',type:'game',game:'match',cards:['🎅','🦌','⛄','🎄','🔔','🍪']},
-14:{title:'A Note for a Cold Evening',type:'letter',salutation:'Hey {name},',body:'If you’re reading this, you’re probably curled up somewhere warm, which is exactly how I picture you.\n\nI’ve been thinking about how lucky I am to have people who feel like home. You’re one of them. Not because of anything big, but because of the thousand small things: the check-ins, the jokes, the quiet.\n\nGo make some cocoa. You’ve earned it.',signoff:'Always,\nMe'},
-15:{title:'Name That Tune',type:'game',game:'song',rounds:[
-  {q:'Which carol is this?',melody:'jingle',options:['Jingle Bells','Silent Night','We Wish You a Merry Christmas'],answer:1},
-  {q:'And this one?',melody:'silent',options:['Jingle Bells','Silent Night','We Wish You a Merry Christmas'],answer:2},
-  {q:'Last one. Sing along!',melody:'wish',options:['Jingle Bells','Silent Night','We Wish You a Merry Christmas'],answer:3}]},
+14:{title:'Do you admit that I love you more?',type:'game',game:'runaway',note:'I knew it. I love you, kunja. ♥'},
+15:{title:'Our Little Word Search',type:'game',game:'wordSearch',
+  grid:['GMNQVFJK','UOHNSWBY','KFDZQMCE','TJVBEQAC','WRJEVOLT','YBIJXZIN','NXBPQVSQ','FQWYSGUH'],words:[
+  {answer:'God',clue:'Who brought us together?'},
+  {answer:"Cali's",clue:'Where did we kiss for the first time?'},
+  {answer:'Love',clue:'What do I feel for you a little more every day?'},
+  {answer:'Trips',clue:'What gave us some of my happiest memories together?'},
+  {answer:'Hug',clue:'What do I need after a long day?'}
+]},
 16:{title:'What Makes You, You',type:'love',things:['The way my mood lifts just because you’re in my life.','How you make everyone feel included.','Your terrible puns, which I secretly enjoy.']},
 17:{title:'Shake the Surprise Box',type:'gift',gift:'random',items:['A free hug, redeemable tomorrow.']},
 18:{title:'Guess Who?',type:'game',game:'who',rounds:[
@@ -952,7 +981,209 @@ function gMemoryReveal(d,el){
   const reveal=h('details',{},h('summary',{},'Reveal the memory'),h('p',{},fill(d.story||'')));
   el.append(h('div',{class:'memory-reveal'},words,reveal));
 }
-function rGame(d,el){const g=d.game||'quiz';if(g==='match')return gMatch(d,el);if(g==='riddle')return gRiddle(d,el);if(g==='memoryReveal')return gMemoryReveal(d,el);return gChoice(d,el,g)}
+function gRunaway(d,el){
+  const area=h('div',{class:'runaway-buttons'});
+  const yes=h('button',{class:'btn',type:'button'},'Yes');
+  const no=h('button',{class:'btn ghost',type:'button'},'No');
+  const result=h('p',{class:'runaway-result',role:'status'});
+  const spots=['2 / 2','1 / 1','3 / 2','1 / 2','3 / 1'];
+  let spot=0;
+  yes.style.gridArea='2 / 1';
+  no.style.gridArea=spots[spot];
+  function dodge(){
+    spot=(spot+1)%spots.length;
+    no.style.gridArea=spots[spot];
+  }
+  no.addEventListener('pointerenter',event=>{if(event.pointerType!=='touch')dodge()});
+  no.addEventListener('pointerdown',event=>{if(event.pointerType==='touch'){event.preventDefault();dodge()}});
+  no.addEventListener('click',event=>{if(event.detail===0)dodge()});
+  yes.addEventListener('click',()=>{
+    result.textContent=fill(d.note||'I knew it. ♥');
+    no.remove();
+    yes.setAttribute('aria-disabled','true');
+  },{once:true});
+  area.append(yes,no);
+  el.append(area,result);
+}
+function gCrossword(d,el){
+  const entries=(d.entries||[]).map(entry=>({...entry,letters:String(entry.answer||'').toUpperCase().replace(/[^A-Z]/g,'')}))
+    .filter(entry=>entry.clue&&entry.letters&&Number.isInteger(entry.row)&&Number.isInteger(entry.col)&&entry.row>0&&entry.col>0&&['across','down'].includes(entry.direction))
+    .sort((a,b)=>a.row-b.row||a.col-b.col);
+  if(!entries.length){el.append(emptyBox('The crossword is still being filled in.'));return}
+  const cells=new Map(),starts=new Map();
+  const key=(row,col)=>row+':'+col;
+  for(const entry of entries){
+    const start=key(entry.row,entry.col);
+    if(!starts.has(start))starts.set(start,starts.size+1);
+    entry.number=starts.get(start);
+    entry.cells=[];
+    for(const [index,letter] of [...entry.letters].entries()){
+      const row=entry.row+(entry.direction==='down'?index:0);
+      const col=entry.col+(entry.direction==='across'?index:0);
+      const id=key(row,col);
+      const cell=cells.get(id)||{row,col,letter,entries:[]};
+      if(cell.letter!==letter||row>15||col>15){el.append(emptyBox('The crossword is still being filled in.'));return}
+      cells.set(id,cell);
+      entry.cells.push(cell);
+      cell.entries.push(entry);
+    }
+  }
+  const board=h('div',{class:'crossword-board',role:'group','aria-label':'Crossword grid'});
+  const clues=h('div',{class:'crossword-clues'});
+  const status=h('p',{class:'crossword-status',role:'status'});
+  const check=h('button',{class:'btn sm crossword-check',type:'button'},'Check answers');
+  const ordered=[...cells.values()].sort((a,b)=>a.row-b.row||a.col-b.col);
+  const arrows={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]};
+  let active;
+  board.style.gridTemplateColumns='repeat('+Math.max(...ordered.map(cell=>cell.col))+',minmax(0,1fr))';
+  for(const cell of ordered){
+    const label=cell.entries.map(entry=>entry.number+' '+entry.direction+', letter '+(entry.cells.indexOf(cell)+1)).join(' or ');
+    const input=h('input',{type:'text',maxlength:'1',autocomplete:'off',autocapitalize:'characters',spellcheck:'false','aria-label':label});
+    const box=h('div',{class:'crossword-cell'},input);
+    box.style.gridArea=cell.row+' / '+cell.col;
+    const number=starts.get(key(cell.row,cell.col));
+    if(number)box.append(h('span',{'aria-hidden':'true'},number));
+    cell.input=input;
+    input.addEventListener('focus',()=>{
+      if(!cell.entries.includes(active))active=cell.entries[0];
+      input.select();
+    });
+    input.addEventListener('input',()=>{
+      input.value=input.value.toUpperCase().replace(/[^A-Z]/g,'').slice(-1);
+      status.textContent='';
+      if(input.value&&active?.cells.includes(cell))active.cells[active.cells.indexOf(cell)+1]?.input.focus();
+    });
+    input.addEventListener('keydown',event=>{
+      const offset=arrows[event.key];
+      if(offset){
+        const next=cells.get(key(cell.row+offset[0],cell.col+offset[1]));
+        if(next){event.preventDefault();next.input.focus()}
+      }else if(event.key==='Backspace'&&!input.value&&active?.cells.includes(cell)){
+        active.cells[active.cells.indexOf(cell)-1]?.input.focus();
+      }
+    });
+    board.append(box);
+  }
+  for(const direction of ['across','down']){
+    const group=entries.filter(entry=>entry.direction===direction);
+    if(!group.length)continue;
+    clues.append(h('h3',{},direction==='across'?'Across':'Down'));
+    for(const entry of group){
+      const button=h('button',{type:'button'},entry.number+'. '+fill(entry.clue));
+      button.addEventListener('click',()=>{active=entry;entry.cells[0].input.focus()});
+      clues.append(button);
+    }
+  }
+  check.addEventListener('click',()=>{
+    if(ordered.some(cell=>!cell.input.value)){status.textContent='Fill in all the squares first.';return}
+    if(ordered.some(cell=>cell.input.value!==cell.letter)){status.textContent='A few letters still need another look.';return}
+    status.textContent='You got all five. ♥';
+    confettiAt(check);
+  });
+  el.append(h('p',{class:'crossword-instructions'},'Tap a clue to start. Use letters only.'),
+    h('div',{class:'crossword-layout'},board,clues),check,status);
+}
+function gWordSearch(d,el){
+  const rows=lines(d.grid).map(row=>row.toUpperCase().replace(/[^A-Z]/g,''));
+  const words=(d.words||[]).map(word=>({...word,letters:String(word.answer||'').toUpperCase().replace(/[^A-Z]/g,'')}))
+    .filter(word=>word.letters.length>1&&word.clue);
+  const width=rows[0]?.length;
+  if(!width||rows.some(row=>row.length!==width)||!words.length){
+    el.append(emptyBox('The word search is still being filled in.'));
+    return;
+  }
+  const board=h('div',{class:'word-search',role:'group','aria-label':'Word search grid'});
+  const status=h('p',{class:'word-search-progress',role:'status'},'0 of '+words.length+' found');
+  const clues=h('ul',{class:'word-search-clues'});
+  const answers=new Map();
+  for(const word of words){
+    const clue=h('li',{},fill(word.clue));
+    answers.set(word.letters,{...word,clue});
+    clues.append(clue);
+  }
+  board.style.gridTemplateColumns='repeat('+width+',minmax(0,1fr))';
+  const grid=rows.map((row,r)=>[...row].map((letter,c)=>{
+    const button=h('button',{type:'button','data-word-cell':'','aria-label':letter+', row '+(r+1)+', column '+(c+1),tabindex:-1},letter);
+    board.append(button);
+    return {r,c,letter,button};
+  }));
+  const cells=grid.flat(), byButton=new Map(cells.map(cell=>[cell.button,cell]));
+  const arrows={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]};
+  let focusCell=cells[0], start=null, drag=null;
+  let count=0;
+  focusCell.button.tabIndex=0;
+  function path(from,to){
+    const dr=to.r-from.r, dc=to.c-from.c;
+    if(dr&&dc&&Math.abs(dr)!==Math.abs(dc))return [];
+    return Array.from({length:Math.max(Math.abs(dr),Math.abs(dc))+1},(_,i)=>grid[from.r+i*Math.sign(dr)][from.c+i*Math.sign(dc)]);
+  }
+  function highlight(selected){
+    const set=new Set(selected);
+    for(const cell of cells)cell.button.classList.toggle('selecting',set.has(cell));
+  }
+  function submit(from,to){
+    const selected=path(from,to);
+    const letters=selected.map(cell=>cell.letter).join('');
+    const word=answers.get(letters)||answers.get([...letters].reverse().join(''));
+    start=null;
+    highlight([]);
+    if(!word){status.textContent='Try another line. '+count+' of '+words.length+' found.';return}
+    if(word.found){status.textContent='You already found that one. '+count+' of '+words.length+' found.';return}
+    word.found=true;
+    count++;
+    for(const cell of selected)cell.button.classList.add('found');
+    word.clue.append(' ',h('strong',{},fill(word.answer)));
+    status.textContent=count+' of '+words.length+' found'+(count===words.length?'! ♥':'.');
+    if(count===words.length)confettiAt(board);
+  }
+  function choose(cell){
+    if(start&&start!==cell){submit(start,cell);return}
+    start=start?null:cell;
+    highlight(start?[start]:[]);
+  }
+  function cellAt(element){return byButton.get(element?.closest('button[data-word-cell]'))}
+  function pointerCell(event){return cellAt(document.elementFromPoint(event.clientX,event.clientY))}
+  board.addEventListener('pointerdown',event=>{
+    const from=cellAt(event.target);
+    if(drag||!from||event.button!==0)return;
+    drag={id:event.pointerId,from};
+    board.setPointerCapture(event.pointerId);
+  });
+  board.addEventListener('pointermove',event=>{
+    if(drag?.id!==event.pointerId)return;
+    const to=pointerCell(event);
+    highlight(to?path(drag.from,to):[]);
+  });
+  board.addEventListener('pointerup',event=>{
+    if(drag?.id!==event.pointerId)return;
+    const from=drag.from, to=pointerCell(event);
+    drag=null;
+    if(to===from)choose(to);
+    else if(to)submit(from,to);
+    else highlight(start?[start]:[]);
+  });
+  board.addEventListener('lostpointercapture',event=>{
+    if(drag?.id!==event.pointerId)return;
+    drag=null;
+    highlight(start?[start]:[]);
+  });
+  for(const cell of cells){
+    cell.button.addEventListener('focus',()=>{
+      focusCell.button.tabIndex=-1;
+      focusCell=cell;
+      cell.button.tabIndex=0;
+    });
+    cell.button.addEventListener('click',event=>{if(event.detail===0)choose(cell)});
+    cell.button.addEventListener('keydown',event=>{
+      const offset=arrows[event.key];
+      if(!offset)return;
+      event.preventDefault();
+      grid[cell.r+offset[0]]?.[cell.c+offset[1]]?.button.focus();
+    });
+  }
+  el.append(h('p',{class:'crossword-instructions'},'Drag across a word or select its first and last letter.'),board,status,h('h3',{},'Clues'),clues);
+}
+function rGame(d,el){const g=d.game||'quiz';if(g==='match')return gMatch(d,el);if(g==='riddle')return gRiddle(d,el);if(g==='memoryReveal')return gMemoryReveal(d,el);if(g==='runaway')return gRunaway(d,el);if(g==='crossword')return gCrossword(d,el);if(g==='wordSearch')return gWordSearch(d,el);return gChoice(d,el,g)}
 
 function trackRow(tr,i,solo){
   const disc=h('div',{class:'disc'}),btn=h('button',{class:'btn green sm',type:'button'},'▶ Play'),info=h('div',{class:'info'},h('b',{},tr.name),h('span',{style:'opacity:.75;font-size:.9rem'},'Music-box carol')),row=h('div',{class:'musicbox'},disc,info,btn);
@@ -1173,7 +1404,7 @@ async function publishAll(){
   btn.disabled=false;btn.textContent='Publish changes';adminStatus();refreshLanding()}
 
 /* ---------- admin dashboard ---------- */
-const GAME_OPTS=[['quiz','Christmas quiz'],['who','Guess who?'],['song','Guess the song'],['riddle','Riddles'],['match','Memory matching'],['memoryReveal','Reveal a memory']];
+const GAME_OPTS=[['quiz','Christmas quiz'],['who','Guess who?'],['song','Guess the song'],['riddle','Riddles'],['match','Memory matching'],['memoryReveal','Reveal a memory'],['runaway','Runaway button'],['crossword','Crossword'],['wordSearch','Word search']];
 const FIELDS={
   memory:[{k:'photos',t:'repeat',label:'Photos',add:'Add a photo',item:[{k:'url',t:'image',label:'Photo'},{k:'caption',t:'text',label:'Caption',ph:'The day we…'}]},{k:'message',t:'area',label:'A small nostalgic message'}],
   letter:[{k:'salutation',t:'text',label:'Greeting',ph:'Dear {name},'},{k:'body',t:'area',rows:10,label:'Letter',hint:'Tip: write {name} and it becomes each friend’s own name.'},{k:'signoff',t:'area',rows:2,label:'Sign-off'}],
@@ -1187,7 +1418,15 @@ const FIELDS={
     {k:'cards',t:'list',rows:6,label:'Cards (one per line, emoji or short words; each becomes a pair)',showIf:o=>o.game==='match'},
     {k:'intro',t:'text',label:'Intro line',showIf:o=>o.game==='match'},
     {k:'clues',t:'list',rows:4,label:'Clues (one per line)',showIf:o=>o.game==='memoryReveal'},
-    {k:'story',t:'area',rows:6,label:'Memory to reveal',showIf:o=>o.game==='memoryReveal'}],
+    {k:'story',t:'area',rows:6,label:'Memory to reveal',showIf:o=>o.game==='memoryReveal'},
+    {k:'note',t:'area',rows:3,label:'Message after Yes',showIf:o=>o.game==='runaway'},
+    {k:'entries',t:'repeat',label:'Crossword entries',add:'Add an entry',showIf:o=>o.game==='crossword',item:[
+      {k:'answer',t:'text',label:'Answer'},{k:'clue',t:'text',label:'Clue'},
+      {k:'row',t:'number',label:'Starting row (1–15)'},{k:'col',t:'number',label:'Starting column (1–15)'},
+      {k:'direction',t:'select',label:'Direction',opts:[['across','Across'],['down','Down']]}]},
+    {k:'grid',t:'list',rows:8,label:'Letters (one grid row per line)',showIf:o=>o.game==='wordSearch'},
+    {k:'words',t:'repeat',label:'Hidden words',add:'Add a word',showIf:o=>o.game==='wordSearch',item:[
+      {k:'answer',t:'text',label:'Answer'},{k:'clue',t:'text',label:'Clue'}]}],
   media:[{k:'kind',t:'select',label:'What are you sharing?',redraw:true,opts:[['carol','A music-box carol'],['youtube','YouTube video'],['spotify','Spotify song or playlist'],['video','Video file link'],['audio','Audio message link'],['link','Any link']]},
     {k:'carol',t:'select',label:'Which carol?',showIf:o=>(o.kind||'carol')==='carol',opts:[['jingle','Jingle Bells'],['wish','We Wish You a Merry Christmas'],['silent','Silent Night'],['all','The whole little playlist']]},
     {k:'url',t:'text',label:'Link',ph:'https://…',showIf:o=>(o.kind||'carol')!=='carol'},{k:'note',t:'area',rows:3,label:'A message to go with it'}],
